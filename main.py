@@ -71,31 +71,33 @@ def findEvents():
 
         mouse_pos = pygame.mouse.get_pos()
         if idle_rect.collidepoint(mouse_pos) and event.type == pygame.MOUSEBUTTONDOWN:
-            clicked = True
+            if event.button == 1:
+                clicked = True
 
         if event.type == pygame.MOUSEBUTTONDOWN:
-            if firstButton.collidepoint(event.pos):
-                pygame.mouse.set_system_cursor(pygame.SYSTEM_CURSOR_ARROW)
-                if player_balance >= 25:
-                    shop_sound.play()
-                    firstButtonClicked = True
-                    firstButton.center = (1000, 1000)  
-                    player_balance -= 25
-                    balance_grow += 1
-                
-                else:
-                    wrong_sound.play()
+            if event.button == 1:
+                if firstButton.collidepoint(event.pos):
+                    pygame.mouse.set_system_cursor(pygame.SYSTEM_CURSOR_ARROW)
+                    if player_balance >= 25:
+                        shop_sound.play()
+                        firstButtonClicked = True
+                        firstButton.center = (1000, 1000)  
+                        player_balance -= 25
+                        balance_grow += 1
+                    
+                    else:
+                        wrong_sound.play()
 
-            if secondButton.collidepoint(event.pos):
-                pygame.mouse.set_system_cursor(pygame.SYSTEM_CURSOR_ARROW)
-                if player_balance >= 50:
-                    shop_sound.play()
-                    secondButtonClicked = True
-                    secondButton.center = (1000, 1000)
-                    player_balance -= 50
+                if secondButton.collidepoint(event.pos):
+                    pygame.mouse.set_system_cursor(pygame.SYSTEM_CURSOR_ARROW)
+                    if player_balance >= 50:
+                        shop_sound.play()
+                        secondButtonClicked = True
+                        secondButton.center = (1000, 1000)
+                        player_balance -= 50
 
-                else:
-                    wrong_sound.play()
+                    else:
+                        wrong_sound.play()
                     
         
 def quitGame():
@@ -196,11 +198,11 @@ def checkScroll():
         events = pygame.event.get()
         for event in events:
             if event.type == pygame.MOUSEWHEEL:
-                if event.y > 0:
-                    shop_y -= 10
-                
-                elif event.y < 0 and shop_y != 0:
+                if event.y > 0 and shop_y != 0:
                     shop_y += 10
+                
+                elif event.y < 0:
+                    shop_y -= 10
 
 def drawBackground():
     global player_balance
